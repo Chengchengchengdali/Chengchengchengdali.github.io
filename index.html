@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASSIUS 🦑 | STAY FRESH · GRAFFITI WALL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101016;
+      --pink: #f02d7d;
+      --lime: #d2f801;
+      --cyan: #2ce8f5;
+      --orange: #ff6b00;
+      --purple: #9d4edd;
+      --yellow: #ffd400;
+      --ink-black: #121218;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(240, 45, 125, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(210, 248, 1, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 50% 58%, rgba(44, 232, 245, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 15% 82%, rgba(157, 78, 221, 0.26) 0%, transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(255, 107, 0, 0.24) 0%, transparent 38%),
+        linear-gradient(#1b1b24 1px, transparent 1px),
+        linear-gradient(90deg, #1b1b24 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 56px 28px, 56px 28px;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    #splat-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .splat-dot {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      animation: splatPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes splatPop {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .bg-doodles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .wall-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .top-stickers {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sticker {
+      display: inline-block;
+      padding: 10px 20px;
+      font-family: "Bungee", Impact, sans-serif;
+      font-size: 0.95rem;
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0 #000;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .sticker:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+    }
+
+    .sticker-yellow {
+      background: var(--yellow);
+      color: var(--ink-black);
+      transform: rotate(-8deg);
+      border-radius: 6px;
+    }
+
+    .sticker-pink {
+      background: var(--pink);
+      color: var(--lime);
+      border-color: #fff;
+      transform: rotate(7deg);
+      border-radius: 999px;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      margin: 12px 0 8px;
+      transform: rotate(-3.5deg);
+    }
+
+    .crown {
+      font-size: 2.6rem;
+      display: inline-block;
+      transform: rotate(-12deg) translateY(8px);
+      filter: drop-shadow(3px 3px 0 #000);
+    }
+
+    .graffiti-title {
+      font-family: "Bungee", Impact, sans-serif;
+      font-size: clamp(3.4rem, 11vw, 6.8rem);
+      line-height: 1;
+      letter-spacing: 4px;
+      color: #ffffff;
+      -webkit-text-stroke: 3px #121218;
+      text-shadow:
+        5px 5px 0 var(--cyan),
+        10px 10px 0 #000000,
+        -3px -3px 0 var(--pink);
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      display: inline-block;
+      background: #ffffff;
+      color: var(--ink-black);
+      font-family: "Permanent Marker", cursive, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      padding: 8px 22px;
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0 var(--lime);
+      transform: rotate(2.5deg);
+    }
+
+    .tip-hint {
+      font-family: "Space Mono", monospace;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(18, 18, 24, 0.85);
+      padding: 5px 14px;
+      border: 2px dashed var(--cyan);
+      transform: rotate(-1.5deg);
+    }
+
+    .projects-wall {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px 32px;
+      margin-top: 8px;
+    }
+
+    .project-card {
+      position: relative;
+      width: 285px;
+      padding: 24px 22px 20px;
+      text-decoration: none;
+      border: 4px solid #000;
+      box-shadow: 8px 8px 0 #000;
+      transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      width: 68px;
+      height: 20px;
+      background: rgba(255, 212, 0, 0.9);
+      transform: rotate(-4deg);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.05) rotate(0deg) !important;
+      box-shadow: 12px 12px 0 #000;
+      z-index: 10;
+    }
+
+    .card-1 {
+      background: var(--ink-black);
+      border-color: var(--pink);
+      color: #fff;
+      transform: rotate(-4deg);
+    }
+    .card-1 h3 { color: var(--pink); }
+
+    .card-2 {
+      background: var(--lime);
+      color: var(--ink-black);
+      transform: rotate(3.5deg) translateY(10px);
+    }
+    .card-2::before { background: rgba(44, 232, 245, 0.92); left: auto; right: 24px; transform: rotate(5deg); }
+
+    .card-3 {
+      background: var(--cyan);
+      color: var(--ink-black);
+      transform: rotate(-3deg) translateY(-4px);
+    }
+    .card-3::before { background: rgba(240, 45, 125, 0.9); }
+
+    .card-4 {
+      background: var(--orange);
+      color: var(--ink-black);
+      transform: rotate(4.5deg);
+    }
+    .card-4::before { background: rgba(210, 248, 1, 0.92); left: auto; right: 30px; }
+
+    .project-card h3 {
+      font-family: "Bungee", Impact, sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-family: "Space Mono", monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background: #000;
+      color: #fff;
+    }
+
+    .weapons-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 14px;
+      max-width: 780px;
+      margin-top: 10px;
+    }
+
+    .weapon {
+      font-family: "Bungee", sans-serif;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border: 3px solid #000;
+      box-shadow: 4px 4px 0 #000;
+      color: #121218;
+    }
+
+    .w1 { background: var(--yellow); transform: rotate(-3deg); }
+    .w2 { background: var(--cyan); transform: rotate(4deg); }
+    .w3 { background: var(--pink); color: #fff; transform: rotate(-2deg); }
+    .w4 { background: var(--lime); transform: rotate(3deg); }
+    .w5 { background: var(--purple); color: #fff; transform: rotate(-4deg); }
+    .w6 { background: var(--orange); transform: rotate(2deg); }
+    .w7 { background: #ffffff; transform: rotate(-2.5deg); }
+
+    .footer-tag {
+      margin-top: 12px;
+      font-family: "Permanent Marker", cursive, sans-serif;
+      font-size: 1.15rem;
+      color: var(--lime);
+      text-shadow: 3px 3px 0 #000;
+      transform: rotate(-2deg);
+    }
+
+    .footer-tag a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 2px dashed var(--pink);
+    }
+  </style>
+</head>
+<body>
+  <svg class="bg-doodles" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <path d="M90 120 C140 60, 250 55, 290 125 C325 180, 270 250, 220 265 C195 275, 190 325, 190 375 C190 390, 174 390, 174 375 C174 320, 155 290, 125 280 C70 260, 45 170, 90 120 Z" fill="#F02D7D" opacity="0.22"/>
+    <path d="M1160 90 C1230 45, 1340 65, 1380 140 C1410 200, 1360 275, 1300 285 C1280 290, 1275 345, 1275 405 C1275 420, 1260 420, 1260 405 C1260 340, 1235 305, 1200 295 C1130 275, 1105 140, 1160 90 Z" fill="#D2F801" opacity="0.18"/>
+    <circle cx="120" cy="740" r="65" fill="#9D4EDD" opacity="0.22"/>
+    <circle cx="1320" cy="760" r="80" fill="#FF6B00" opacity="0.20"/>
+    <circle cx="720" cy="780" r="45" fill="#2CE8F5" opacity="0.18"/>
+    <text x="80" y="540" font-family="Impact, sans-serif" font-size="42" fill="#FFFFFF" opacity="0.08" transform="rotate(-18 80 540)">#TURFWAR</text>
+    <text x="1120" y="560" font-family="Impact, sans-serif" font-size="48" fill="#D2F801" opacity="0.10" transform="rotate(14 1120 560)">SPLAT!!</text>
+  </svg>
+
+  <div id="splat-layer"></div>
+
+  <main class="wall-container">
+    <div class="top-stickers">
+      <div class="sticker sticker-yellow">STAY FRESH! 🦑</div>
+      <div class="tip-hint">👆 点击墙面任意处喷射墨水 / Click anywhere to SPLAT!</div>
+      <div class="sticker sticker-pink">999% INK · S+ 💥</div>
+    </div>
+
+    <header class="hero">
+      <div class="crown">👑</div>
+      <h1 class="graffiti-title">CASSIUS</h1>
+      <div class="hero-sub">NO RULES · INKING CODE · AI AGENTS &amp; FULL-STACK</div>
+    </header>
+
+    <section class="projects-wall">
+      <a class="project-card card-1" href="https://github.com/Chengchengchengdali/all-in-rag" target="_blank" rel="noopener">
+        <h3>🔍 all-in-rag</h3>
+        <p>RAG 技术全栈指南 — 大模型检索增强实战</p>
+        <span class="project-tag">LLM · VECTOR DB</span>
+      </a>
+
+      <a class="project-card card-2" href="https://github.com/Chengchengchengdali/NX2Apple" target="_blank" rel="noopener">
+        <h3>🎮 NX2Apple</h3>
+        <p>把 Switch 游戏装进 iPhone / iPad，macOS 一键构建</p>
+        <span class="project-tag">MACOS · SWIFT</span>
+      </a>
+
+      <a class="project-card card-3" href="https://github.com/Chengchengchengdali/poke-assist" target="_blank" rel="noopener">
+        <h3>⚡ poke-assist</h3>
+        <p>LLM 驱动的宝可梦对战助手，支持伤害计算与问答</p>
+        <span class="project-tag">AI · POKEMON</span>
+      </a>
+
+      <a class="project-card card-4" href="https://github.com/Chengchengchengdali/SuperBizAgent" target="_blank" rel="noopener">
+        <h3>🤖 SuperBizAgent</h3>
+        <p>智能体与自动化工作流实验室</p>
+        <span class="project-tag">MULTI-AGENT</span>
+      </a>
+    </section>
+
+    <section class="weapons-bar" aria-label="Tech Stack">
+      <span class="weapon w1">🐍 PYTHON</span>
+      <span class="weapon w2">📘 TYPESCRIPT</span>
+      <span class="weapon w3">⚛️ REACT</span>
+      <span class="weapon w4">🟢 NODE.JS</span>
+      <span class="weapon w5">⚙️ C++</span>
+      <span class="weapon w6">🐳 DOCKER</span>
+      <span class="weapon w7">🐧 LINUX</span>
+    </section>
+
+    <footer class="footer-tag">
+      “Ink the code. Stay fresh!” · <a href="https://github.com/Chengchengchengdali" target="_blank" rel="noopener">@Chengchengchengdali</a> 🦑
+    </footer>
+  </main>
+
+  <script>
+    const colors = ["#F02D7D", "#D2F801", "#2CE8F5", "#FF6B00", "#9D4EDD", "#FFD400"];
+    const layer = document.getElementById("splat-layer");
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const baseSize = 36 + Math.random() * 44;
+
+      const mainBlob = document.createElement("div");
+      mainBlob.className = "splat-dot";
+      mainBlob.style.left = `${e.clientX}px`;
+      mainBlob.style.top = `${e.clientY}px`;
+      mainBlob.style.width = `${baseSize}px`;
+      mainBlob.style.height = `${baseSize}px`;
+      mainBlob.style.background = color;
+      mainBlob.style.opacity = "0.65";
+      layer.appendChild(mainBlob);
+
+      for (let i = 0; i < 6; i++) {
+        const drop = document.createElement("div");
+        const angle = Math.random() * Math.PI * 2;
+        const dist = baseSize * 0.5 + Math.random() * 42;
+        const size = 6 + Math.random() * 14;
+        drop.className = "splat-dot";
+        drop.style.left = `${e.clientX + Math.cos(angle) * dist}px`;
+        drop.style.top = `${e.clientY + Math.sin(angle) * dist}px`;
+        drop.style.width = `${size}px`;
+        drop.style.height = `${size}px`;
+        drop.style.background = color;
+        drop.style.opacity = "0.8";
+        layer.appendChild(drop);
+      }
+
+      if (layer.children.length > 140) {
+        for (let i = 0; i < 7; i++) layer.firstChild?.remove();
+      }
+    });
+  </script>
+</body>
+</html>
